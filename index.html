@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Link To Code Extractor - Unblocked Only</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+body{background:#0a0a0f;color:white;font-family:Arial}
+.neon{box-shadow:0 0 20px #a855f7}
+pre{white-space:pre-wrap;word-break:break-all}
+</style>
+</head>
+<body class="p-4 max-w-4xl mx-auto">
+
+<h1 class="text-3xl font-bold text-center text-purple-400 mb-2">🔗 LINK TO CODE EXTRACTOR</h1>
+<p class="text-center text-green-400 font-bold">✅ UNBLOCKED ONLY — NO BLOCKED LINKS!</p>
+
+<!-- TAKE NOTE - PRIVACY -->
+<div class="bg-yellow-500/20 border-2 border-yellow-400 p-4 rounded-xl mb-4 mt-4">
+<p class="font-bold text-yellow-300 text-center">⚠️ TAKE NOTE - PRIVACY! PLEASE READ!</p>
+<p class="text-sm text-center mt-2">
+<b>WALANG BLOCKED LANG PWEDE!</b><br>
+<b>BAWAL YUNG BLOCKED LINK!</b> Kasi yung blocked, <b>PRIVACY YUN!</b><br><br>
+Pwede ko lang ma-extract itong codes para sa <b>SARILI KONG WEBSITE</b> na <b>HINDI NAKA-BLOCKED</b> at nasa loob ng View Page Source na hindi ko mabuksan.<br><br>
+<b>BAWAL MAG-HACK</b> kasi cheating yun. <b>NO CODES PLEASE</b> kapag hindi sa'yo.<br>
+<b>BAWAL MAG-RIGHT CLICK at MAKITA VIEW PAGE SOURCE</b> kasi cheat at hack yun.<br>
+<b>BAWAL MAGNAKAW NG WEBSITE NA HINDI SA'YO.</b><br>
+<b>BAWAL BUKSAN YUNG BLOCKED — PRIVACY YUN!</b><br><br>
+That's why it is.
+</p>
+<label class="flex items-center justify-center gap-2 mt-3 cursor-pointer">
+<input id="agree" type="checkbox" class="w-5 h-5"> <span class="text-sm font-bold">Naiintindihan ko. Unblocked + Sarili kong website lang.</span>
+</label>
+</div>
+
+<input id="urlInput" type="text" placeholder="Paste YOUR OWN UNBLOCKED link dito..." value="https://example.com" class="w-full p-4 rounded-xl bg-zinc-900 border border-purple-500 outline-none mb-3">
+
+<div class="flex gap-2 mb-3">
+<button onclick="tryExample()" class="flex-1 p-3 bg-orange-600 rounded-xl font-bold">🧪 TRY EXAMPLE.COM - UNBLOCKED</button>
+</div>
+
+<button onclick="extract()" class="w-full p-4 bg-purple-600 rounded-xl font-bold neon mb-3">EXTRACT MY OWN UNBLOCKED CODE 🚀</button>
+
+<div class="flex gap-2 mb-3">
+<button onclick="copyCode()" class="flex-1 p-3 bg-green-600 rounded-xl font-bold">📋 BUTTON 1: COPY CODE</button>
+<button onclick="openNewTab()" class="flex-1 p-3 bg-blue-600 rounded-xl font-bold">🔗 BUTTON 2: OPEN IN NEW TAB</button>
+</div>
+
+<p id="status" class="text-center text-yellow-300 mb-2"></p>
+
+<pre id="output" class="bg-black p-4 rounded-xl border border-zinc-700 min-h-[400px] text-xs overflow-auto">Click TRY EXAMPLE.COM - Unblocked lang pwede...</pre>
+
+<script>
+let currentCode = "";
+function tryExample(){
+  document.getElementById('agree').checked = true;
+  document.getElementById('urlInput').value = 'https://example.com';
+  extract();
+}
+async function extract(){
+  if(!document.getElementById('agree').checked){
+    alert('Check mo muna TAKE NOTE! Unblocked + Sarili mong website lang!');
+    return;
+  }
+  let url = document.getElementById('urlInput').value.trim();
+  if(!url) return alert('Paste mo muna UNBLOCKED link ng sarili mong website!');
+  if(!url.startsWith('http')) url = 'https://' + url;
+  document.getElementById('status').innerText = 'Checking if UNBLOCKED...';
+  document.getElementById('output').innerText = 'Checking...';
+  try{
+    let proxy = 'https://api.allorigins.win/raw?url=' + encodeURIComponent(url);
+    let res = await fetch(proxy);
+    if(!res.ok) throw new Error('blocked');
+    let text = await res.text();
+    if(!text || text.length < 10) throw new Error('blocked');
+    // BAWAL BLOCKED - PRIVACY YUN! Pag may blocked / forbidden / denied, STOP!
+    let lower = text.toLowerCase();
+    if(lower.includes('403 forbidden') || lower.includes('access denied') || lower.includes('blocked') || lower.includes('private') || lower.includes('unauthorized')){
+      throw new Error('blocked-privacy');
+    }
+    currentCode = text;
+    document.getElementById('output').innerText = text;
+    document.getElementById('status').innerText = 'OK! UNBLOCKED! Nakuha na sarili mong code! ' + text.length + ' characters.';
+  }catch(e){
+    currentCode = "";
+    document.getElementById('output').innerText = "Sorry, the View Page Source is not available.\n\nBAWAL YUNG BLOCKED LINK! Kasi BLOCKED = PRIVACY YUN!\n\nWalang blocked lang pwede. Unblocked only.\n\nThis extractor is only for YOUR OWN UNBLOCKED website.\n\nBawal mag-hack. Bawal magnakaw ng website na hindi sa'yo. That's why it is.\n\nTry mo: https://example.com - yan yung UNBLOCKED na test!";
+    document.getElementById('status').innerText = 'BLOCKED = PRIVACY! Hindi pwede buksan. Unblocked only!';
+  }
+}
+function copyCode(){
+  if(!currentCode) return alert('Sorry, blocked yan = Privacy! Unblocked only! Click TRY EXAMPLE.COM muna!');
+  navigator.clipboard.writeText(currentCode).then(()=>{
+    document.getElementById('status').innerText = '✅ NA-COPY NA UNBLOCKED CODE!';
+    alert('NA-COPY NA!');
+  });
+}
+function openNewTab(){
+  if(!currentCode) return alert('Sorry, blocked yan = Privacy! Unblocked only!');
+  let blob = new Blob([currentCode], {type:'text/html'});
+  let link = URL.createObjectURL(blob);
+  window.open(link, '_blank');
+}
+</script>
+</body>
+</html>
